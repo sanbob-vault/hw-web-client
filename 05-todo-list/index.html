@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>todo</title>
+  </head>
+
+  <body>
+    
+    <main>
+
+      <section>
+        <h2>Список задач</h2>
+        <ul data-js-todo-list>
+        </ul>
+
+      </section>
+
+      <aside>
+        <h2>Создание</h2>
+
+        <form data-js-todo-form>
+          <input type="text" placeholder="Новая задача..." required data-js-todo-input />
+          <button type="submit">Добавить</button>
+        </form>
+
+      </aside>
+
+    </main>
+
+    
+    <template data-js-task-template>
+      <li data-js-task>
+        <label>
+          <input type="checkbox" data-js-task-checkbox />
+          <span data-js-task-text></span>
+        </label>
+        <button type="button" data-js-task-delete>Удалить</button>
+      </li>
+    </template>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+
+</html>
