@@ -15,6 +15,14 @@ const homeworks = [
         tag: 'HTML/TS',
         date: '01.11',
         url: './04-business-card-constructor/index.html'
+    },
+    {
+        num: '05',
+        title: 'Продвинутая работа с DOM и событиями',
+        desc: 'Список задач',
+        tag: 'HTML/TS',
+        date: '29.11',
+        url: './05-todo-list/index.html'
     }
 ];
 
