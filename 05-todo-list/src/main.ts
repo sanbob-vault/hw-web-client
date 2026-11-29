@@ -35,9 +35,8 @@ function main(): void {
         template: getElement<HTMLTemplateElement>('[data-js-task-template]')
     };
     
-    function render(): void {
+    function renderList(): void {
         elements.list.innerHTML = '';
-        
         // Виртуальный элемент, в который собираем все задачи для отрисовки
         const fragment = document.createDocumentFragment();
 
@@ -59,7 +58,7 @@ function main(): void {
         elements.list.appendChild(fragment);
     }
 
-
+    // Отправка формы редактирования / создания задачи
     elements.form.addEventListener('submit', (event: SubmitEvent) => {
             event.preventDefault();
             
@@ -75,9 +74,10 @@ function main(): void {
 
             elements.input.value = '';
     
-            render();
+            renderList();
     });
 
+    // Удаление задачи
     elements.list.addEventListener('click', (event: MouseEvent) => {
         if (!(event.target instanceof HTMLElement)) return;
 
@@ -89,9 +89,10 @@ function main(): void {
         if (!taskId) return;
         
         state.tasks = state.tasks.filter((task) => task.id !== taskId);
-        render();
+        renderList();
     });
     
+    // Выполнение задачи
     elements.list.addEventListener('change', (event: Event) => {
         if (!(event.target instanceof HTMLInputElement)) return;
         
@@ -105,11 +106,10 @@ function main(): void {
         if (!targetTask) return;
 
         targetTask.completed = event.target.checked;
-        render();
     });
 
-
-    render();
+    // Первичное мутирование
+    renderList();
 }
 
 
