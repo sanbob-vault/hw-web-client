@@ -1,5 +1,5 @@
 import './style.css';
-import type { AppState, Task, Elements } from './interface';
+import type { AppState, Task, Elements } from './types';
 
 // Типизированное получение элемента по селектору
 function getElement<T extends HTMLElement>(
