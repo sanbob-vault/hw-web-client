@@ -22,7 +22,7 @@ const homeworks = [
         desc: 'Список задач',
         tag: 'HTML/TS',
         date: '29.11',
-        url: './05-todo-list/index.html'
+        url: './05-todo-list/dist/index.html'
     }
 ];
 
