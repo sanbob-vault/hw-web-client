@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,11 +19,19 @@
       </section>
 
       <aside hidden data-js-editor>
-        <h2>Создание</h2>
+        <h2 data-js-editor-text-when="create">Создание</h2>
+        <h2 data-js-editor-text-when="edit">Редактирование</h2>
 
         <form data-js-editor-form>
-          <input type="text" placeholder="Новая задача..." required data-js-editor-input />
-          <button type="submit">Добавить</button>
+          <label>
+            <input type="checkbox" data-js-editor-priority />
+            <span>⚡</span>
+          </label>
+          <input type="text" placeholder="Задача..." required data-js-editor-input />
+          <button type="submit">
+            <span data-js-editor-text-when="create">Добавить</span>
+            <span data-js-editor-text-when="edit">Изменить</span>
+          </button>
           <button type="button" data-js-editor-cancel>Отмена</button>
           
         </form>
@@ -37,6 +45,7 @@
       <li data-js-task>
         <label>
           <input type="checkbox" data-js-task-checkbox />
+          <span data-js-task-priority hidden>⚡</span>
           <span data-js-task-text></span>
         </label>
         <button type="button" data-js-task-edit>Изменить</button>

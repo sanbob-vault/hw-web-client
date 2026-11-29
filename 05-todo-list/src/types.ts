@@ -4,13 +4,14 @@ export interface Task {
     id: string;
     text: string;
     completed: boolean;
+    highPriority: boolean;
 }
 
 // Меню редактирования / создания задач
 export type EditorState =
-    | { mode: 'hidden' }
-    | { mode: 'creating' }
-    | { mode: 'editing'; taskId: string }
+    | { mode: 'closed' }
+    | { mode: 'create' }
+    | { mode: 'edit'; taskId: string }
 
 // Состояние приложения
 export interface AppState {
@@ -27,7 +28,9 @@ export interface Elements {
     editor: HTMLElement;
     form: HTMLFormElement;
     input: HTMLInputElement;
+    priorityInput: HTMLInputElement;
     cancelBtn: HTMLButtonElement;
+    editorTextWhen: NodeListOf<HTMLElement>;
     // Шаблон задачи
     template: HTMLTemplateElement;
 }
