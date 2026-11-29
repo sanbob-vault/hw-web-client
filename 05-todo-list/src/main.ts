@@ -1,17 +1,5 @@
 import './style.css';
-
-interface Task {
-    id: string;
-    text: string;
-    completed: boolean;
-}
-
-interface Elements {
-    form: HTMLFormElement;
-    input: HTMLInputElement;
-    list: HTMLUListElement;
-    template: HTMLTemplateElement;
-}
+import type { AppState, Task, Elements } from './interface';
 
 // Типизированное получение элемента по селектору
 function getElement<T extends HTMLElement>(
@@ -29,14 +17,21 @@ function getElement<T extends HTMLElement>(
 
 function main(): void {
 
-    // Задачи
-    let tasks: Task[] = [];
+    const state: AppState = {
+        tasks: [],
+        editorState: {mode: 'hidden'},
+    };
 
-    // Основные элементы страницы
     const elements: Elements = {
-        form: getElement<HTMLFormElement>('[data-js-todo-form]'),
-        input: getElement<HTMLInputElement>('[data-js-todo-input]'),
+        // Карточка для изменения / создания новых элементов
         list: getElement<HTMLUListElement>('[data-js-todo-list]'),
+        createBtn: getElement<HTMLButtonElement>('[data-js-todo-create]'),
+
+        editor: getElement<HTMLFormElement>('[data-js-form]'),
+        form: getElement<HTMLFormElement>('[data-js-editor-form]'),
+        input: getElement<HTMLInputElement>('[data-js-editor-input]'),
+        cancelBtn: getElement<HTMLButtonElement>('[data-js-editor-cancel]'),
+        // Список и шаблон задачи
         template: getElement<HTMLTemplateElement>('[data-js-task-template]')
     };
     
@@ -46,7 +41,7 @@ function main(): void {
         // Виртуальный элемент, в который собираем все задачи для отрисовки
         const fragment = document.createDocumentFragment();
 
-        tasks.forEach((task: Task) => {
+        state.tasks.forEach((task: Task) => {
 
                 const clone = elements.template.content.cloneNode(true) as DocumentFragment;
                 const taskItem = getElement<HTMLLIElement>('[data-js-task]', clone);
@@ -64,6 +59,7 @@ function main(): void {
         elements.list.appendChild(fragment);
     }
 
+
     elements.form.addEventListener('submit', (event: SubmitEvent) => {
             event.preventDefault();
             
@@ -75,7 +71,7 @@ function main(): void {
                 text: newTaskText,
                 completed: false
             }
-            tasks.push(newTaskItem);
+            state.tasks.push(newTaskItem);
 
             elements.input.value = '';
     
@@ -92,7 +88,7 @@ function main(): void {
         const taskId = taskItem?.dataset.id;
         if (!taskId) return;
         
-        tasks = tasks.filter((task) => task.id !== taskId);
+        state.tasks = state.tasks.filter((task) => task.id !== taskId);
         render();
     });
     
@@ -105,7 +101,7 @@ function main(): void {
         const taskId = taskItem?.dataset.id;
         if (!taskId) return;
 
-        const targetTask = tasks.find((task) => task.id === taskId);
+        const targetTask = state.tasks.find((task) => task.id === taskId);
         if (!targetTask) return;
 
         targetTask.completed = event.target.checked;
