@@ -27,7 +27,7 @@ function main(): void {
         list: getElement<HTMLUListElement>('[data-js-todo-list]'),
         createBtn: getElement<HTMLButtonElement>('[data-js-todo-create]'),
 
-        editor: getElement<HTMLFormElement>('[data-js-form]'),
+        editor: getElement<HTMLElement>('[data-js-editor]'),
         form: getElement<HTMLFormElement>('[data-js-editor-form]'),
         input: getElement<HTMLInputElement>('[data-js-editor-input]'),
         cancelBtn: getElement<HTMLButtonElement>('[data-js-editor-cancel]'),
