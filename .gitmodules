@@ -1,0 +1,3 @@
+[submodule "06-minesweeper-ts"]
+	path = 06-minesweeper-ts
+	url = git@github.com:sanbob-vault/minesweeper-ts.git
